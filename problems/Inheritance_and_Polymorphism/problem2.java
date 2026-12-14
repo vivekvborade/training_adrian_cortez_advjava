@@ -1,3 +1,9 @@
+public class VehicleDemo {
+    public static void main(String[] args) {
+        Car car = new Car("Toyota", "Corolla");
+        car.showDetails();
+    }
+}
 class Vehicle {
     protected String brand;
     protected int wheels;
@@ -23,9 +29,3 @@ class Car extends Vehicle {
     }
 }
 
-public class VehicleDemo {
-    public static void main(String[] args) {
-        Car car = new Car("Toyota", "Corolla");
-        car.showDetails();
-    }
-}
