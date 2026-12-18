@@ -1,49 +1,49 @@
 import java.util.*;
 
-public class AnimalDemo {
+public class VehicleDemo {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        while (true) {
-            System.out.print("Enter dog, cat or animal (or exit to quit): ");
-            String choice = sc.nextLine().trim().toLowerCase();
+        String brand = readText(sc, "Enter the car brand: ");
+        String model = readText(sc, "Enter the car model: ");
 
-            if (choice.equals("exit")) break;
-
-            Animal a;                        // parent type can hold any subclass
-            switch (choice) {
-                case "dog" -> a = new Dog();
-                case "cat" -> a = new Cat();
-                case "animal" -> a = new Animal();
-                default -> {
-                    System.out.println("I don't know that animal.");
-                    continue;                // ask again
-                }
-            }
-            a.sound();                       // runs the version for the object created
-        }
-
-        System.out.println("Goodbye!");
+        Car car = new Car(brand, model);
+        car.showDetails();
         sc.close();
     }
-}
 
-class Animal {
-    void sound() {
-        System.out.println("Some generic animal sound");
+    // asks again until the user types something
+    static String readText(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String text = sc.nextLine().trim();
+            if (!text.isEmpty()) return text;
+            System.out.println("This can't be blank.");
+        }
     }
 }
 
-class Dog extends Animal {
-    @Override                       // compiler checks this really overrides a parent method
-    void sound() {
-        System.out.println("Dog says: Woof");
+class Vehicle {
+    protected String brand;
+    protected int wheels;
+
+    Vehicle(String brand, int wheels) {
+        System.out.println("Vehicle constructor runs first");
+        this.brand = brand;
+        this.wheels = wheels;
     }
 }
 
-class Cat extends Animal {
-    @Override
-    void sound() {
-        System.out.println("Cat says: Meow");
+class Car extends Vehicle {
+    private String model;
+
+    Car(String brand, String model) {
+        super(brand, 4);            // must be the first statement in the constructor
+        System.out.println("Car constructor runs second");
+        this.model = model;
+    }
+
+    void showDetails() {
+        System.out.println(brand + " " + model + " has " + wheels + " wheels");
     }
 }
