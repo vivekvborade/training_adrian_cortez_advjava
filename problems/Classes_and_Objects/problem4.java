@@ -65,7 +65,7 @@ class BankAccount {
             return;
         }
         balance += amount;
-        System.out.println("Deposited " + amount + " -> balance " + balance);
+        System.out.println("Deposited " + amount + "  balance " + balance);
     }
 
     void withdraw(double amount) {
@@ -78,8 +78,7 @@ class BankAccount {
             return;
         }
         balance -= amount;
-        System.out.println("Withdrew 
-" + amount + " -> balance " + balance);
+        System.out.println("Withdrew " + amount + "  balance " + balance);
     }
 
     double getBalance() {
