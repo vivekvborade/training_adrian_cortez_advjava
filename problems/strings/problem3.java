@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Palindrome {
     static boolean isPalindrome(String s) {
         String lower = s.toLowerCase();
@@ -11,9 +13,19 @@ public class Palindrome {
     }
 
     public static void main(String[] args) {
-        String[] tests = {"Madam", "Racecar", "Level", "Java"};
-        for (String t : tests) {
-            System.out.println(t + " -> " + (isPalindrome(t) ? "Palindrome" : "Not a palindrome"));
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.print("Enter a word (or type exit to quit): ");
+            String word = sc.nextLine().trim();
+
+            if (word.equalsIgnoreCase("exit")) break;     // stop the loop
+            if (word.isEmpty()) continue;                 // ignore blank lines
+
+            System.out.println(word + " -> " + (isPalindrome(word) ? "Palindrome" : "Not a palindrome"));
         }
+
+        System.out.println("Goodbye!");
+        sc.close();
     }
 }
