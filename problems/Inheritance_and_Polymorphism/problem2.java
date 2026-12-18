@@ -1,9 +1,28 @@
+import java.util.Scanner;
+
 public class VehicleDemo {
     public static void main(String[] args) {
-        Car car = new Car("Toyota", "Corolla");
+        Scanner sc = new Scanner(System.in);
+
+        String brand = readText(sc, "Enter the car brand: ");
+        String model = readText(sc, "Enter the car model: ");
+
+        Car car = new Car(brand, model);
         car.showDetails();
+        sc.close();
+    }
+
+    // asks again until the user types something
+    static String readText(Scanner sc, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String text = sc.nextLine().trim();
+            if (!text.isEmpty()) return text;
+            System.out.println("This can't be blank.");
+        }
     }
 }
+
 class Vehicle {
     protected String brand;
     protected int wheels;
@@ -28,4 +47,3 @@ class Car extends Vehicle {
         System.out.println(brand + " " + model + " has " + wheels + " wheels");
     }
 }
-
