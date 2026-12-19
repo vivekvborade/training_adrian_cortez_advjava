@@ -10,7 +10,7 @@ public class ProductDB {
  
         private static final String URL = "jdbc:postgresql://localhost:5432/myProduct";
         private static final String USER = "postgres";
-        private static final String PASSWORD = "password";
+        private static final String PASSWORD = "TheMainMan23$";
    
         // Utility class: no objects needed
         private DBConnection() { }
