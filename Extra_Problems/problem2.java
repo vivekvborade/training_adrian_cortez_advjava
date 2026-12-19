@@ -1,11 +1,11 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.Scanner;
  
-public class ProductDB {
+public class ProductDBv2 {
     static class DBConnection {
  
         private static final String URL = "jdbc:postgresql://localhost:5432/myProduct";
@@ -42,7 +42,6 @@ public class ProductDB {
  
         public static void insertProduct() {
             try (Connection con = DBConnection.getConnection();
-                    Statement st = con.createStatement();
                 ) {
                     Scanner s = new Scanner(System.in);
                     System.out.println("Enter id: ");
@@ -54,18 +53,17 @@ public class ProductDB {
  
                     //String query = "INSERT INTO product (product_id, product_name, product_code) VALUES (" + product_id + ", '" + product_name + "', '" + product_code + "')";
                     System.out.println(query);
-	
-			String query = "INSERT INTO product (product_id, product_name, product_code) VALUES(?,?,?)”;
+   
+                    String query = "INSERT INTO product (product_id, product_name, product_code) VALUES(?,?,?)";
+       
+                    PreparedStatement st = con.prepareStatement(query);
+                    st.setInt(1,product_id);
+                    st.setString(2,product_name);
+                    st.setString(3,product_code);
  
-			PreparedStatement st = con.prepareStatement(query))
-			st.setInt(1,product_id);
-			st.setString(2,product_name);
-			st.setString(3,product_code);
                     int result = st.executeUpdate();
  
                     System.out.println("result: " + result);
- 
- 
  
                 } catch (Exception e) {
                     System.out.println("Error: " + e.getMessage());
@@ -74,15 +72,17 @@ public class ProductDB {
  
         public static void deleteProduct() {
             try (Connection con = DBConnection.getConnection();
-                    Statement st = con.createStatement();
                 ) {
                     Scanner s = new Scanner(System.in);
                     System.out.println("Enter product_id: ");
                     int product_id = s.nextInt();
  
-                    String query = "DELETE FROM product WHERE product_id = " + product_id;
+                    String query = "DELETE FROM product WHERE product_id = ?";
  
-                    int result = st.executeUpdate(query);
+                    PreparedStatement st = con.prepareStatement(query);
+                    st.setInt(1, product_id);
+ 
+                    int result = st.executeUpdate();
                     System.out.println("result: " + result);
  
                 } catch (Exception e) {
@@ -92,7 +92,6 @@ public class ProductDB {
  
         public static void updateProduct() {
             try (Connection con = DBConnection.getConnection();
-                    Statement st = con.createStatement();
                 ) {
                     Scanner s = new Scanner(System.in);
                     System.out.println("Enter product_id to update: ");
@@ -103,21 +102,20 @@ public class ProductDB {
                     System.out.println("Enter new product code: ");
                     String product_code = s.next();
  
+                    String query = "UPDATE product SET product_name = ?, product_code = ? WHERE product_id = ?";
  
-                    String query = "UPDATE product SET product_name = '" + product_name + "', product_code = '" + product_code + "' WHERE product_id = " + product_id;
+                    PreparedStatement st = con.prepareStatement(query);
+                    st.setString(1, product_name);
+                    st.setString(2, product_code);
+                    st.setInt(3, product_id);
  
-                    int result = st.executeUpdate(query);
+                    int result = st.executeUpdate();
                     System.out.println("result: " + result);
  
                 } catch (Exception e) {
                     System.out.println("Error: " + e.getMessage());
                 }
         }
- 
- 
- 
-       
- 
     }
  
     static class Menu {
@@ -162,4 +160,3 @@ public class ProductDB {
         menu.startMenu();
     }
 }
- 
