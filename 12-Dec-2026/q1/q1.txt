@@ -1,0 +1,8 @@
+/*
+Count Lines, Words and Characters
+Write a program to read a text file and calculate:
+Total number of characters.
+Total number of words.
+Total number of lines.
+ 
+*/

@@ -1,0 +1,15 @@
+/*
+Polymorphism – Shape Area Calculator
+Create a parent class Shape with a method calculateArea().
+Create three child classes:
+Circle
+Rectangle
+Triangle
+Override calculateArea() in each child class.
+Requirements:
+Use appropriate instance variables and constructors.
+Implement the correct area formula for each shape.
+Create a Shape reference and assign different child objects to it.
+Call calculateArea() using the parent reference.
+
+*/

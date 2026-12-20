@@ -1,0 +1,10 @@
+/*
+Append Data to an Existing File
+Write a program that:
+1. Reads and displays the complete file.
+2. Appends two more employee records without deleting existing data.
+3. Adds employee details.
+ 
+Creates a file named employees.txt.
+ 
+*/
