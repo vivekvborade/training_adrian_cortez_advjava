@@ -1,0 +1,5 @@
+target/
+# your real database settings, with the password: never put this on GitHub
+src/main/resources/db.properties
+# the generated CSV files
+data/
