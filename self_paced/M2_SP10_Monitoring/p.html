@@ -1,0 +1,31 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Page not found</title></head>
+<body>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 52rem; color: #222; }
+    nav { display: flex; gap: 1rem; border-bottom: 1px solid #ddd; padding-bottom: .5rem; margin-bottom: 1rem; }
+    table { border-collapse: collapse; margin: .5rem 0 1.5rem; }
+    th, td { text-align: left; padding: .35rem .8rem; border-bottom: 1px solid #eee; }
+    .big { font-size: 2rem; font-weight: bold; }
+    .cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .card { border: 1px solid #ddd; border-radius: 6px; padding: .7rem 1rem; min-width: 9rem; }
+    .bad { background: #fde8e8; padding: .5rem; }
+    code, pre { background: #f4f4f4; padding: .1rem .3rem; }
+    pre { padding: .6rem; overflow-x: auto; }
+</style>
+<nav>
+    <a href="/monitoring/home">Home</a>
+    <a href="/monitoring/slow?ms=300">A slow page</a>
+    <a href="/monitoring/boom">A broken page</a>
+    <a href="/monitoring/no-such-page">A missing page</a>
+    <a href="/monitoring/admin">Admin</a>
+</nav>
+
+<h1>Page not found</h1>
+<p>There is no page at <code>/monitoring/no-such-page</code>.</p>
+<p><a href="/monitoring/home">Go to the home page</a></p>
+</body>
+</html>

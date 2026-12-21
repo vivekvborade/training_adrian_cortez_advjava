@@ -1,0 +1,31 @@
+<configuration>
+    <!-- catalina.base is Tomcat's folder, so the log goes into Tomcat's logs folder.
+         Outside Tomcat (for example in the tests) it goes into ./logs -->
+    <property name="LOG_DIR" value="${catalina.base:-.}/logs"/>
+
+    <!-- one line per request, a new file each day, kept for 14 days -->
+    <appender name="REQUESTS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/monitoring-requests.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/monitoring-requests.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %logger{0} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- the "requests" logger writes only to the request log file -->
+    <logger name="requests" level="INFO" additivity="false">
+        <appender-ref ref="REQUESTS"/>
+    </logger>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
