@@ -1,0 +1,25 @@
+<%-- included at the top of every page: the menu and the one-time (flash) messages --%>
+<style>
+    body { font-family: sans-serif; max-width: 46rem; margin: 1.5rem auto; }
+    nav { display: flex; gap: 1.5rem; border-bottom: 1px solid #ccc; padding-bottom: .6rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { padding: .45rem; border-bottom: 1px solid #ddd; text-align: left; }
+    .num { text-align: right; }
+    .ok { background: #dfd; padding: .6rem; }
+    .bad { background: #fdd; padding: .6rem; }
+    .total { font-size: 1.2rem; font-weight: bold; }
+    input[type=number] { width: 4rem; }
+    form.inline { display: inline; }
+</style>
+<nav>
+    <a href="${pageContext.request.contextPath}/products">Products</a>
+    <a href="${pageContext.request.contextPath}/cart">Cart (${empty sessionScope.cart ? 0 : sessionScope.cart.itemCount})</a>
+</nav>
+<c:if test="${not empty sessionScope.flash}">
+    <p class="ok"><c:out value="${sessionScope.flash}"/></p>
+    <c:remove var="flash" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+    <p class="bad"><c:out value="${sessionScope.flashError}"/></p>
+    <c:remove var="flashError" scope="session"/>
+</c:if>
