@@ -1,0 +1,38 @@
+<%-- the top of every page after login: a menu that depends on the role, and one-time messages --%>
+<style>
+    body { font-family: sans-serif; max-width: 52rem; margin: 1.5rem auto; }
+    nav { display: flex; gap: 1.2rem; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: .6rem; }
+    nav .who { margin-left: auto; color: #555; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { padding: .45rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+    label { display: block; margin-top: .9rem; font-weight: bold; }
+    input, select, textarea { padding: .35rem; }
+    .ok { background: #dfd; padding: .6rem; } .bad { background: #fdd; padding: .6rem; }
+    .error { color: #c00; margin: .2rem 0 0; }
+    .badge { padding: .1rem .5rem; border-radius: .6rem; font-size: .85rem; }
+    .PENDING { background: #ffe9a8; } .APPROVED { background: #c8f0c8; }
+    .REJECTED { background: #f6c3c3; } .CANCELLED { background: #ddd; }
+    form.inline { display: inline; }
+</style>
+<nav>
+    <a href="${pageContext.request.contextPath}/home">Home</a>
+    <c:choose>
+        <c:when test="${sessionScope.user.manager}">
+            <a href="${pageContext.request.contextPath}/manager/requests">Team requests</a>
+        </c:when>
+        <c:otherwise>
+            <a href="${pageContext.request.contextPath}/employee/apply">Apply for leave</a>
+            <a href="${pageContext.request.contextPath}/employee/requests">My requests</a>
+        </c:otherwise>
+    </c:choose>
+    <span class="who"><c:out value="${sessionScope.user.fullName}"/> (${sessionScope.user.manager ? 'Manager' : 'Employee'})</span>
+    <form class="inline" method="post" action="${pageContext.request.contextPath}/logout"><button type="submit">Log out</button></form>
+</nav>
+<c:if test="${not empty sessionScope.flash}">
+    <p class="ok"><c:out value="${sessionScope.flash}"/></p>
+    <c:remove var="flash" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+    <p class="bad"><c:out value="${sessionScope.flashError}"/></p>
+    <c:remove var="flashError" scope="session"/>
+</c:if>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tomcat-specific: the session cookie gets SameSite=Lax, so forms posted from other
+     sites don't carry it (another site can't approve leave on a manager's behalf) -->
+<Context>
+    <CookieProcessor sameSiteCookies="lax"/>
+</Context>
