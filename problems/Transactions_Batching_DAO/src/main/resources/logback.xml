@@ -1,0 +1,12 @@
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>[%level] %logger{0} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <!-- show when the pool starts and stops, but not every detail -->
+    <logger name="com.zaxxer.hikari.HikariDataSource" level="INFO"/>
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
