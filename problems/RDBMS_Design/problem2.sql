@@ -1,7 +1,6 @@
--- Day 28.1 and 28.2: a college database (students, courses, teachers) with its keys.
--- Everything goes into its own schema, day28_college, so it can't clash with your tables.
--- Run it again any time: it starts by dropping that schema.
---   psql -U postgres -h localhost -f problems\RDBMS_Design\sql\28_1_2_college.sql
+-- Problem 28.2: the primary and foreign keys of the college design
+--   psql -U postgres -h localhost -v ON_ERROR_STOP=1 -f problems\RDBMS_Design\problem2.sql
+-- Everything goes into its own schema, day28_college, rebuilt on every run.
 
 DROP SCHEMA IF EXISTS day28_college CASCADE;
 CREATE SCHEMA day28_college;
@@ -71,15 +70,10 @@ INSERT INTO enrollment (student_id, course_id, grade) VALUES
     (2, 1, 'B+'), (2, 2, NULL),
     (3, 3, 'O');
 
--- Who takes what, and who teaches it (follows the foreign keys)
-SELECT s.roll_no, s.full_name AS student, c.code, c.title, t.full_name AS teacher, COALESCE(e.grade, '-') AS grade
-FROM enrollment e
-JOIN student s      ON s.student_id = e.student_id
-JOIN course c       ON c.course_id  = e.course_id
-LEFT JOIN teacher t ON t.teacher_id = c.teacher_id
-ORDER BY s.roll_no, c.code;
-
--- 28.2: the keys at work. Each block tries something the keys must refuse.
+-- ===================================================================================
+-- The keys at work
+-- ===================================================================================
+-- Each block tries something the keys must refuse.
 -- If a key is missing, the block fails with "the key did not stop it".
 DO $$
 BEGIN

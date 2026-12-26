@@ -2,11 +2,11 @@
 
 | Problem | Answer |
 |---|---|
-| 28.1 Entities and relationships for a college | [below](#281-a-college-entities-and-relationships), and `sql/28_1_2_college.sql` |
-| 28.2 Primary and foreign keys in that design | [below](#282-the-keys), and the key checks at the end of `sql/28_1_2_college.sql` |
-| 28.3 Normalize `order(...)` to 3NF | [below](#283-normalizing-order-to-3nf), and `sql/28_3_orders_3nf.sql` |
-| 28.4 ER diagram for a library | [below](#284-er-diagram-for-a-library), and `sql/28_4_library.sql` |
-| 28.5 Create `retail_db` and connect with psql | [below](#285-create-retail_db-and-connect-with-psql), and `sql/28_5_create_retail_db.sql` |
+| 28.1 Entities and relationships for a college | [below](#281-a-college-entities-and-relationships), and `problem1.sql` |
+| 28.2 Primary and foreign keys in that design | [below](#282-the-keys), and `problem2.sql` |
+| 28.3 Normalize `order(...)` to 3NF | [below](#283-normalizing-order-to-3nf), and `problem3.sql` |
+| 28.4 ER diagram for a library | [below](#284-er-diagram-for-a-library), and `problem4.sql` |
+| 28.5 Create `retail_db` and connect with psql | [below](#285-create-retail_db-and-connect-with-psql), and `problem5.sql` |
 
 ## Running the SQL files
 
@@ -16,10 +16,10 @@ run it as often as you like. Run them from the repository's top folder in PowerS
 asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -v ON_ERROR_STOP=1 -f .\problems\RDBMS_Design\sql\28_1_2_college.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -v ON_ERROR_STOP=1 -f .\problems\RDBMS_Design\problem1.sql
 ```
 
-Change the file name for the others. `ON_ERROR_STOP=1` makes psql stop at the first error
+Change the number for the others. `ON_ERROR_STOP=1` makes psql stop at the first error
 instead of carrying on.
 
 ---
@@ -124,7 +124,7 @@ many. So `DEPARTMENT ||--o{ STUDENT` reads "one department has zero or many stud
 | course → teacher | `SET NULL` | a teacher leaving shouldn't delete the course |
 | enrollment → student | `CASCADE` | a student's enrollments mean nothing without the student |
 
-The end of `28_1_2_college.sql` tries each mistake, and the keys refuse them:
+`problem2.sql` tries each mistake, and the keys refuse them:
 
 ```
 NOTICE:  Refused, as it should be: a second student with roll_no CS24-001 (UNIQUE)
@@ -230,7 +230,7 @@ erDiagram
 
 Now each fact is stored once: Asha's city in one row, the Keyboard's price in one row.
 
-`28_3_orders_3nf.sql` moves the data from the flat table into these four tables. It then
+`problem3.sql` moves the data from the flat table into these four tables. It then
 joins them back and checks that the result has exactly the original rows:
 
 ```
@@ -347,7 +347,7 @@ NOTICE:  Refused, as it should be: lending copy LIB-0001 while it is already out
 shows the connection:
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -f .\problems\RDBMS_Design\sql\28_5_create_retail_db.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -f .\problems\RDBMS_Design\problem5.sql
 ```
 
 **Option 2: by hand.** Connect to the default `postgres` database first, then:

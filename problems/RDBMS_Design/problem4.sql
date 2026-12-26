@@ -1,4 +1,4 @@
--- Day 28.4: the tables behind the library ER diagram in the README. Schema: day28_library.
+-- Problem 28.4: the tables behind the library ER diagram in the README. Schema: day28_library.
 -- Safe to run again.
 
 DROP SCHEMA IF EXISTS day28_library CASCADE;

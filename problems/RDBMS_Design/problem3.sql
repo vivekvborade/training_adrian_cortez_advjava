@@ -1,4 +1,4 @@
--- Day 28.3: normalize order(order_id, customer_name, customer_city, product_name, price, qty) to 3NF.
+-- Problem 28.3: normalize order(order_id, customer_name, customer_city, product_name, price, qty) to 3NF.
 -- The README explains each step. This file builds the flat table, moves its data into the
 -- 3NF tables, and proves that nothing was lost. Schema: day28_orders. Safe to run again.
 

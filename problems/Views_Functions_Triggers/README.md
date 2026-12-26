@@ -1,11 +1,11 @@
 # Day 32 - Views, functions and triggers
 
-All five answers are in `sql/day32_views_functions_triggers.sql`. It builds small sample
-tables first: customers, categories, products, orders, and `order_items`, where an order's
-total is the sum of quantity × unit price. At the end it checks its own answers:
+Each problem has its own file, `problem1.sql` (32.1) to `problem5.sql` (32.5). It builds the sample
+tables it needs first, from customers, categories, products, orders, and `order_items`, where an order's
+total is the sum of quantity × unit price. At the end it checks its own answer:
 
 ```
-NOTICE:  All 5 answers are correct for the sample data
+NOTICE:  32.1 is correct
 ```
 
 ## Run it
@@ -14,8 +14,11 @@ It uses `retail_db` from Day 28.5, with its own schema `day32`, which is rebuilt
 psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Views_Functions_Triggers\sql\day32_views_functions_triggers.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Views_Functions_Triggers\problem1.sql
 ```
+
+Change the number to run another problem. Each file runs **on its own**, in any order: it rebuilds
+the schema with just the tables that problem needs, so it replaces what the last file made.
 
 ---
 
@@ -211,7 +214,7 @@ After a new order for 2 Clean Code books:
 
 ## How I checked the self-checks
 
-I broke the file on purpose, three ways, and each time it stopped with an error:
+I broke the files on purpose, three ways, and each time the file stopped with an error:
 
 | Broken how | Stopped with |
 |---|---|

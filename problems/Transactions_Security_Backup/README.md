@@ -2,28 +2,28 @@
 
 | Problem | Where |
 |---|---|
-| 34.1 Transfer money inside BEGIN … COMMIT | `sql/34_1_2_transactions.sql` |
-| 34.2 A SAVEPOINT that rolls back only part of a transaction | `sql/34_1_2_transactions.sql` |
-| 34.3 SELECT … FOR UPDATE in one session, UPDATE from another | the two-window steps below (`sql/34_3_lock_setup.sql` shows the row) |
-| 34.4 A read-only role that can only SELECT from products | `sql/34_4_readonly_role.sql` |
-| 34.5 Back up `retail_db` with pg_dump and restore it into a new database | the commands below |
+| 34.1 Transfer money inside BEGIN … COMMIT | `problem1.sql` |
+| 34.2 A SAVEPOINT that rolls back only part of a transaction | `problem2.sql` |
+| 34.3 SELECT … FOR UPDATE in one session, UPDATE from another | the two-window steps below (`problem3.sql` makes the table) |
+| 34.4 A read-only role that can only SELECT from products | `problem4.sql` |
+| 34.5 Back up `retail_db` with pg_dump and restore it into a new database | `problem5.ps1`, and the commands below |
 
-Everything uses `retail_db` from Day 28.5 and the schema `day34`. **Run `34_1_2_transactions.sql`
-first**, because it creates the tables the other parts use. psql asks for your password.
-
-```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -f .\problems\Transactions_Security_Backup\sql\34_1_2_transactions.sql
-```
+Everything uses `retail_db` from Day 28.5 and the schema `day34`. Each file runs **on its own** and
+rebuilds the schema with just the tables it needs. psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Transactions_Security_Backup\sql\34_4_readonly_role.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -f .\problems\Transactions_Security_Backup\problem1.sql
 ```
 
-The first file prints three `ERROR` lines **on purpose**: they're the failed transfer and the
-out-of-stock gift in 34.2. It ends with its own check:
+```powershell
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Transactions_Security_Backup\problem4.sql
+```
+
+`problem1.sql` and `problem2.sql` print `ERROR` lines **on purpose**: the failed transfer in 34.1 and the
+out-of-stock gift in 34.2. So run those two without `-v ON_ERROR_STOP=1`. Each ends with its own check:
 
 ```
-NOTICE:  34.1 and 34.2 are correct: 6000.00 in total before and after, and the order kept 2 of its 3 items
+NOTICE:  34.1 is correct
 ```
 
 ---
@@ -120,7 +120,7 @@ behind the scenes.)
 `FOR UPDATE` locks the rows it reads until the transaction ends. Another session that wants to
 change those rows has to **wait**.
 
-**Try it with two psql windows**, each connected with
+**Try it:** run `problem3.sql`, then open two psql windows, each connected with
 `psql -U postgres -h localhost -d retail_db`:
 
 | Step | Window A | Window B |
@@ -196,7 +196,7 @@ The file then **becomes** the role with `SET ROLE day34_products_reader` and tri
 ```
    name   |  price  | stock          <- SELECT products: allowed
 ----------+---------+-------
- Keyboard | 1200.00 |     9
+ Keyboard | 1200.00 |    10
  ...
 NOTICE:  Refused, as it should be: UPDATE products (permission denied for table products)
 NOTICE:  Refused, as it should be: INSERT into products
@@ -229,7 +229,13 @@ Roles belong to the **whole server**, not one database. That's why the name says
 
 ## 34.5 Back up `retail_db` and restore it into a new database
 
-Run these in PowerShell. Each one asks for your password. The backup file goes in your user
+`problem5.ps1` runs the three commands below in order:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\problems\Transactions_Security_Backup\problem5.ps1
+```
+
+Or run them yourself in PowerShell. Each one asks for your password. The backup file goes in your user
 folder, **not** in this repository: a backup holds real data and doesn't belong on GitHub.
 
 ```powershell

@@ -1,10 +1,11 @@
 # Day 33 - Indexes and performance
 
-All five answers are in `sql/day33_indexes.sql`. It builds 100,000 orders, shows each query's
-plan before and after its index, times each query over 50 runs, and checks itself at the end:
+Each problem has its own file, `problem1.sql` (33.1) to `problem5.sql` (33.5). Each builds the same
+100,000 orders. The files for 33.3, 33.4 and 33.5 show the query's
+plan before and after its index and time it over 50 runs. Every file checks itself at the end:
 
 ```
-NOTICE:  All 5 answers check out: every query used its index and got faster
+NOTICE:  33.3 is correct
 ```
 
 ## Run it
@@ -13,8 +14,11 @@ It uses `retail_db` from Day 28.5, with its own schema `day33`, which is rebuilt
 (a few seconds). psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Indexes_and_Performance\sql\day33_indexes.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Indexes_and_Performance\problem3.sql
 ```
+
+Change the number to run another problem. Each file runs **on its own**, in any order: it rebuilds
+the schema with just the tables that problem needs, so it replaces what the last file made.
 
 **The timings below are from my run** on PostgreSQL 19. Yours will be different, because they
 depend on the computer, but the plans and the size of the speed-ups should look alike.
@@ -213,8 +217,8 @@ entries and stops, with no Sort step at all.
 
 **With 33.4's index also there**, the planner picked `orders_status_order_date` for this query.
 That index starts with `status`, so it also finds pending orders sorted by date. Both work, and
-the planner chooses by estimated cost. That's why the file sets 33.4's index aside while it
-measures 33.5, so the comparison is "no index" against "partial index".
+the planner chooses by estimated cost. That's why `problem5.sql` adds 33.4's index only after it has
+measured 33.5, so the comparison is "no index" against "partial index".
 
 ## Indexes aren't free
 
@@ -231,14 +235,14 @@ they're used, and drop the ones that aren't.
 
 ## How I checked
 
-- The file ran 5 times without errors.
-- Its self-check confirms 3 things for each query:
+- Every file ran on its own without errors.
+- The self-checks in 33.3, 33.4 and 33.5 confirm 3 things:
   - it read the whole table before the index
   - it used **the index made for it** afterwards
   - it got faster
 - **My first run stopped at that self-check, rightly.** 33.4's index still existed when 33.5 was
-  measured, so the planner used that one instead of the partial index. The file now measures
-  each index right after creating it.
+  measured, so the planner used that one instead of the partial index. Each file now measures
+  its own index right after creating it.
 - **One thing I had wrong at first:** I expected a query on `order_date` alone to ignore the
   `(status, order_date)` index. On PostgreSQL 19 it used it, through skip scan, so the
   explanation above now says so.

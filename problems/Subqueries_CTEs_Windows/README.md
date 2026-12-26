@@ -1,16 +1,16 @@
 # Day 31 - Subqueries, CTEs and window functions
 
-All five answers are in `sql/day31_queries.sql`.
+Each problem has its own file, `problem1.sql` (31.1) to `problem5.sql` (31.5).
 
 The sample data has the awkward cases in it on purpose:
 - two people tied for the top salary
 - a tie inside the Sales department
 - a month (September) with no orders at all
 
-At the end the file checks its own answers, and stops with an error if any is wrong:
+At the end each file checks its own answer, and stops with an error if it is wrong:
 
 ```
-NOTICE:  All 5 answers are correct for the sample data
+NOTICE:  31.1 is correct
 ```
 
 ## Run it
@@ -19,8 +19,11 @@ It uses `retail_db` from Day 28.5, with its own schema `day31`, which is rebuilt
 psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Subqueries_CTEs_Windows\sql\day31_queries.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Subqueries_CTEs_Windows\problem1.sql
 ```
+
+Change the number to run another problem. Each file runs **on its own**, in any order: it rebuilds
+the schema with just the tables that problem needs, so it replaces what the last file made.
 
 ---
 

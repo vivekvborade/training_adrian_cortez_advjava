@@ -1,14 +1,14 @@
 # Day 29 - DDL and DML
 
-All five answers are in one file, `sql/day29_ddl_dml.sql`, in the order the tables are needed.
+Each problem has its own file.
 
-| Problem | Where in the file |
-|---|---|
-| 29.1 customers and orders tables with a foreign key | section 29.1: `orders.customer_id REFERENCES customers` |
-| 29.2 a CHECK so a product's price must be greater than 0 | section 29.2: `ALTER TABLE products ADD CONSTRAINT price_must_be_positive CHECK (price > 0)` |
-| 29.3 5 customers in one INSERT | section 29.3: one `INSERT ... VALUES (...), (...), ...` |
-| 29.4 raise every price in one category by 10% | section 29.4: one `UPDATE ... WHERE category_id = (...)` |
-| 29.5 insert a product, or update its price if the SKU exists | section 29.5: `INSERT ... ON CONFLICT (sku) DO UPDATE` |
+| Problem | File | The answer |
+|---|---|---|
+| 29.1 customers and orders tables with a foreign key | `problem1.sql` | `orders.customer_id REFERENCES customers` |
+| 29.2 a CHECK so a product's price must be greater than 0 | `problem2.sql` | `ALTER TABLE products ADD CONSTRAINT price_must_be_positive CHECK (price > 0)` |
+| 29.3 5 customers in one INSERT | `problem3.sql` | one `INSERT ... VALUES (...), (...), ...` |
+| 29.4 raise every price in one category by 10% | `problem4.sql` | one `UPDATE ... WHERE category_id = (...)` |
+| 29.5 insert a product, or update its price if the SKU exists | `problem5.sql` | `INSERT ... ON CONFLICT (sku) DO UPDATE` |
 
 - **DDL** (Data Definition Language) defines the tables: `CREATE`, `ALTER`, `DROP`.
 - **DML** (Data Manipulation Language) changes the rows: `INSERT`, `UPDATE`, `DELETE`.
@@ -16,18 +16,21 @@ All five answers are in one file, `sql/day29_ddl_dml.sql`, in the order the tabl
 ## Run it
 
 It uses `retail_db`, the database from Day 28.5. The tables go into their own schema, `day29`,
-so they can't clash with yours, and the file drops that schema first, so you can run it again.
+so they can't clash with yours.
 psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\DDL_and_DML\sql\day29_ddl_dml.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\DDL_and_DML\problem1.sql
 ```
+
+Change the number to run another problem. Each file runs **on its own**, in any order: it rebuilds
+the schema with just the tables that problem needs, so it replaces what the last file made.
 
 To look at the tables afterwards, connect with `-d retail_db` and run
 `SET search_path TO day29;` then `\d products`.
 
-The file also tests itself: each rule gets a `DO` block that tries to break it. If the rule is
-missing, the file stops with "the CHECK did not stop it" (I tried that by deleting the CHECK).
+The files also test themselves: each rule gets a `DO` block that tries to break it. If the rule is
+missing, that file stops with "the CHECK did not stop it" (I tried that by deleting the CHECK).
 
 ---
 
@@ -175,7 +178,7 @@ price didn't change:
 
 BK-002 isn't listed: its price was already 650.00, so it was left alone.
 
-The CHECK from 29.2 still applies inside an upsert:
+A CHECK like the one in 29.2 still applies inside an upsert:
 
 ```
 NOTICE:  Refused, as it should be: an upsert that would set the price to -1

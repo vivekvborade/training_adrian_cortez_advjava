@@ -1,13 +1,13 @@
 # Day 30 - Querying and joins
 
-All five answers are in `sql/day30_queries.sql`.
+Each problem has its own file, `problem1.sql` (30.1) to `problem5.sql` (30.5).
 
-The file first builds small sample tables, and the data includes the awkward cases on purpose:
+Each file first builds the small sample tables it needs, and the data includes the awkward cases on purpose:
 3 customers who never ordered, a category with **exactly** 5 products, and a category with
-none. At the end the file checks its own answers and stops with an error if any is wrong:
+none. At the end the file checks its own answer and stops with an error if it is wrong:
 
 ```
-NOTICE:  All 5 answers are correct for the sample data
+NOTICE:  30.1 is correct
 ```
 
 ## Run it
@@ -16,8 +16,11 @@ It uses `retail_db` from Day 28.5, with its own schema `day30`, which is rebuilt
 psql asks for your password.
 
 ```powershell
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Querying_and_Joins\sql\day30_queries.sql
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f .\problems\Querying_and_Joins\problem1.sql
 ```
+
+Change the number to run another problem. Each file runs **on its own**, in any order: it rebuilds
+the schema with just the tables that problem needs, so it replaces what the last file made.
 
 ---
 

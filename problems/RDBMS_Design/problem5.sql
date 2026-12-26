@@ -1,5 +1,5 @@
--- Day 28.5: create the database retail_db and connect to it with psql.
---   psql -U postgres -h localhost -f problems\RDBMS_Design\sql\28_5_create_retail_db.sql
+-- Problem 28.5: create the database retail_db and connect to it with psql.
+--   psql -U postgres -h localhost -f problems\RDBMS_Design\problem5.sql
 -- Lines starting with a backslash are psql commands, not SQL.
 
 -- CREATE DATABASE has no IF NOT EXISTS, so build the command only when it's missing,

@@ -1,10 +1,41 @@
--- Day 34.4: a read-only role that can only SELECT from products.
---   psql -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f problems\Transactions_Security_Backup\sql\34_4_readonly_role.sql
--- Run 34_1_2_transactions.sql first: it creates the day34 tables.
+-- Problem 34.4: a read-only role that can only SELECT from products
+--   psql -U postgres -h localhost -d retail_db -v ON_ERROR_STOP=1 -f problems\Transactions_Security_Backup\problem4.sql
+-- Runs on its own: it rebuilds the schema day34 with just the tables this problem needs.
+
+DROP SCHEMA IF EXISTS day34 CASCADE;
+CREATE SCHEMA day34;
+SET search_path TO day34;
+
+CREATE TABLE accounts (
+    account_id INT            PRIMARY KEY,
+    holder     VARCHAR(80)    NOT NULL,
+    balance    NUMERIC(12, 2) NOT NULL CHECK (balance >= 0)      -- no overdrafts
+);
+
+CREATE TABLE products (
+    product_id INT            GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(100)   NOT NULL,
+    price      NUMERIC(10, 2) NOT NULL CHECK (price > 0),
+    stock      INT            NOT NULL CHECK (stock >= 0)
+);
+
+CREATE TABLE orders (
+    order_id INT         GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    customer VARCHAR(80) NOT NULL
+);
+
+CREATE TABLE order_items (
+    order_id   INT NOT NULL REFERENCES orders (order_id),
+    product_id INT NOT NULL REFERENCES products (product_id),
+    qty        INT NOT NULL CHECK (qty > 0),
+    PRIMARY KEY (order_id, product_id)
+);
+
+INSERT INTO products (name, price, stock) VALUES
+    ('Keyboard', 1200, 10), ('Mouse', 450, 25), ('Gift mug', 199, 0);   -- no mugs left
+
 -- Roles belong to the whole PostgreSQL server, not one database, so the name is specific:
 -- day34_products_reader. The file removes it first if it exists, so it can be run again.
-
-SET search_path TO day34;
 
 DO $$
 BEGIN
